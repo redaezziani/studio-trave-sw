@@ -1,9 +1,46 @@
-# Sanity Clean Content Studio
+# Trave SW — Studio
 
-Congratulations, you have now installed the Sanity Content Studio, an open-source real-time content editing environment connected to the Sanity backend.
+Sanity Studio (content editing environment) for the [Trave SW](https://github.com/redaezziani/nextjs-trave-sw)
+travel agency website. This is where tours, fleet vehicles, bookings, reviews, site users, and
+static-page content are managed.
 
-Now you can do the following things:
+`projectId: tkxy0xnj`, `dataset: production` — shared with the Next.js frontend, which reads this
+content via GROQ queries and writes booking/review/signup data back into it.
 
-- [Read “getting started” in the docs](https://www.sanity.io/docs/introduction/getting-started?utm_source=readme)
-- [Join the Sanity community](https://www.sanity.io/community/join?utm_source=readme)
-- [Extend and build plugins](https://www.sanity.io/docs/content-studio/extending?utm_source=readme)
+## Content model
+
+Defined in `schemaTypes/`:
+
+- **Documents** — `tour`, `bookingRequest`, `siteUser` (also the frontend's user/auth table —
+  stores hashed passwords and role), `review`
+- **Singleton pages** — `aboutPage`, `faqPage`, `transfersPage`, `photoSessionPage`,
+  `designTourPage`, `privacyPage`
+- **Collections** — `fleetVehicle`
+- **Reusable objects** — `pricingTier`, `timelineStop`, `practicalInfo`
+
+Changing a field/type here can silently break the frontend's GROQ queries and Zod schemas — see
+`../nextjs-trave-sw/src/sanity/queries.ts` when renaming or removing fields.
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+Opens the Studio at [http://localhost:3333](http://localhost:3333).
+
+### Scripts
+
+```bash
+npm run dev             # run Studio locally
+npm run build            # build Studio for deployment
+npm run deploy           # deploy to Sanity's hosted Studio
+npm run deploy-graphql   # deploy the GraphQL API
+npm run start            # run a built Studio
+```
+
+## Learn more
+
+- [Sanity docs — getting started](https://www.sanity.io/docs/introduction/getting-started)
+- [Extending the Studio](https://www.sanity.io/docs/content-studio/extending)
